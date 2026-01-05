@@ -28,16 +28,10 @@ function assignRandomColor(item) {
 
 function setGrid(n) {
     container.replaceChildren();
-
-    const edge = 700;
-    const gap = 5;
-    const space = edge - gap * (n + 1);
+    container.style.setProperty("--cols", n);
 
     for(let i = 0; i < n * n; i++) {
         const item = document.createElement("div");
-
-        item.style.width = `${ space / n }px`
-        item.style.height = `${ space / n }px`;
         item.classList.add("item");
 
         item.addEventListener("mouseenter", () => assignRandomColor(item));
